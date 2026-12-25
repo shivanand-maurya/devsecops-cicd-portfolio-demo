@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d16">
+  <meta name="description" content="Omkar Singh's student portfolio and secure CI/CD project demo.">
+  <title>Omkar Singh | DevOps Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d16;
+      --panel: #121522;
+      --line: #272b3a;
+      --text: #f5f5fb;
+      --muted: #a3a6b8;
+      --accent: #9a83ff;
+      --mint: #75e0c0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: radial-gradient(ellipse at 82% 2%, #30245b 0, transparent 29rem), var(--bg); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 44px)); margin: auto; }
+    header { height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff0d; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -.02em; }
+    .monogram { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, #9a83ff, #57d9bf); color: #10111b; font-size: .9rem; }
+    nav { display: flex; gap: 26px; color: var(--muted); font-size: .88rem; }
+    nav a:hover { color: var(--text); }
+    .hero { min-height: 440px; padding: 92px 0 76px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 42px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; padding: 8px 12px; border: 1px solid #ffffff18; border-radius: 30px; color: #c9c2ff; background: #ffffff08; font-size: .79rem; }
+    .dot { width: 7px; height: 7px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 12px var(--mint); }
+    h1 { max-width: 670px; margin: 22px 0 14px; font-size: clamp(2.7rem, 7vw, 5rem); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 590px; margin: 0; color: var(--muted); font-size: 1.07rem; line-height: 1.8; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button { border-radius: 10px; padding: 12px 17px; font-size: .9rem; font-weight: 650; }
+    .primary { color: #11111a; background: var(--text); }
+    .secondary { border: 1px solid #ffffff25; color: var(--text); }
+    .profile-card { position: relative; padding: 24px; border: 1px solid #ffffff18; border-radius: 20px; background: linear-gradient(145deg, #1c1b30, #11131e 65%); box-shadow: 0 25px 70px #0005; }
+    .profile-card:before { content: ""; position: absolute; width: 125px; height: 125px; top: -26px; right: -20px; background: #8e73ff38; filter: blur(38px); }
+    .avatar { height: 74px; width: 74px; border-radius: 22px; display: grid; place-items: center; color: #141421; background: linear-gradient(145deg, #a899ff, #70e4c5); font-size: 1.5rem; font-weight: 800; }
+    .profile-card h2 { margin: 22px 0 4px; font-size: 1.2rem; }
+    .role { color: var(--muted); font-size: .9rem; }
+    .rule { height: 1px; margin: 20px 0; background: var(--line); }
+    .fact { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; color: var(--muted); font-size: .82rem; }
+    .fact strong { color: var(--text); font-weight: 550; text-align: right; }
+    section { padding: 32px 0 62px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+    .kicker { color: var(--accent); text-transform: uppercase; font-size: .73rem; letter-spacing: .14em; font-weight: 700; }
+    h2.section-title { margin: 8px 0 0; font-size: 1.75rem; letter-spacing: -.04em; }
+    .section-note { margin: 0; color: var(--muted); font-size: .85rem; }
+    .project { display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden; border: 1px solid #ffffff19; border-radius: 18px; background: var(--panel); }
+    .project-copy { padding: 29px; }
+    .project h3 { margin: 13px 0 10px; font-size: 1.35rem; }
+    .project p { color: var(--muted); line-height: 1.7; font-size: .9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
+    .tag { padding: 7px 10px; border-radius: 20px; color: #d4d2e3; background: #ffffff0c; font-size: .72rem; }
+    .terminal { min-height: 260px; display: flex; align-items: center; padding: 22px; background: linear-gradient(135deg, #171a2a, #1b1731); border-left: 1px solid #ffffff10; }
+    .screen { width: 100%; overflow: hidden; border: 1px solid #ffffff1c; border-radius: 12px; background: #0b0d14; box-shadow: 0 16px 40px #0005; }
+    .screen-top { padding: 11px 13px; border-bottom: 1px solid #ffffff12; color: #8d91a4; font: .7rem ui-monospace, monospace; }
+    .lights { display: inline-flex; gap: 5px; margin-right: 9px; vertical-align: 1px; }
+    .lights i { width: 7px; height: 7px; border-radius: 50%; background: #f17881; }
+    .lights i:nth-child(2) { background: #eec76d; }.lights i:nth-child(3) { background: #65d7a0; }
+    .screen-body { padding: 15px 16px; font: .72rem/1.9 ui-monospace, SFMono-Regular, Menlo, monospace; color: #adb3c7; }
+    .screen-body b { color: var(--mint); font-weight: 500; }
+    .screen-body em { color: #b7a8ff; font-style: normal; }
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .skill { padding: 16px; border: 1px solid #ffffff13; border-radius: 12px; background: #ffffff06; }
+    .skill strong { display: block; margin-bottom: 5px; font-size: .86rem; }
+    .skill span { color: var(--muted); font-size: .75rem; }
+    footer { padding: 22px 0 30px; border-top: 1px solid #ffffff12; color: #82869a; font-size: .78rem; display: flex; justify-content: space-between; gap: 12px; }
+    footer span:last-child { color: #9c91dc; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 62px 0 46px; }
+      .profile-card { max-width: 460px; }
+      .project { grid-template-columns: 1fr; }
+      .terminal { border-left: 0; border-top: 1px solid #ffffff10; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 480px) { .wrap { width: min(100% - 30px, 1080px); } nav { gap: 14px; font-size: .78rem; } nav a:first-child { display: none; } .hero { gap: 28px; } .project-copy { padding: 21px; } footer { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="Omkar Singh home"><span class="monogram">OS</span><span>Omkar Singh</span></a>
+      <nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="about">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> M.Tech student · building with DevOps</div>
+          <h1>Hi, I’m Omkar.<br>I build <span>safer releases.</span></h1>
+          <p class="intro">I’m learning how software can move from code to production with confidence. This portfolio also hosts my CI/CD project demo, where security checks, monitoring, and automatic rollback work together.</p>
+          <div class="actions"><a class="button primary" href="#projects">Explore my project <span aria-hidden="true">↘</span></a><a class="button secondary" href="#skills">Tools I use</a></div>
+        </div>
+        <aside class="profile-card" aria-label="Profile summary">
+          <div class="avatar" aria-hidden="true">OS</div>
+          <h2>Omkar Singh</h2>
+          <div class="role">M.Tech student · DevSecOps learner</div>
+          <div class="rule"></div>
+          <div class="fact"><span>Focus</span><strong>Automation & reliability</strong></div>
+          <div class="fact"><span>Current project</span><strong>Secure CI/CD pipeline</strong></div>
+          <div class="fact"><span>Demo build</span><strong>{{ version }}</strong></div>
+        </aside>
+      </section>
+
+      <section id="projects">
+        <div class="section-head"><div><div class="kicker">Selected work</div><h2 class="section-title">A project I can show running</h2></div><p class="section-note">Built to make release safety visible</p></div>
+        <article class="project">
+          <div class="project-copy">
+            <div class="kicker">01 · DevSecOps</div>
+            <h3>Secure CI/CD with automatic rollback</h3>
+            <p>A self-hosted release workflow that checks code and container images, applies OPA release rules, deploys blue-green, and watches Prometheus metrics. If a release starts returning errors, it switches back to the previous healthy version.</p>
+            <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Gitleaks</span><span class="tag">Semgrep</span><span class="tag">Trivy + SBOM</span><span class="tag">OPA</span><span class="tag">Prometheus</span></div>
+          </div>
+          <div class="terminal" aria-label="Pipeline status illustration">
+            <div class="screen"><div class="screen-top"><span class="lights"><i></i><i></i><i></i></span>release-pipeline / latest run</div><div class="screen-body"><div><b>✓</b> source and image checks passed</div><div><b>✓</b> release policy allowed</div><div><b>✓</b> green deployment healthy</div><div><em>!</em> simulated 5xx error spike</div><div><b>↶</b> rollback to previous release</div><div><b>●</b> blue and green targets up</div></div></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="skills">
+        <div class="section-head"><div><div class="kicker">Tools & learning</div><h2 class="section-title">What powers the demo</h2></div><p class="section-note">Each tool has a clear job in the pipeline</p></div>
+        <div class="skills">
+          <div class="skill"><strong>Python + Flask</strong><span>Application and APIs</span></div>
+          <div class="skill"><strong>Docker</strong><span>Build and run containers</span></div>
+          <div class="skill"><strong>GitHub Actions</strong><span>Pipeline automation</span></div>
+          <div class="skill"><strong>OPA</strong><span>Release policy checks</span></div>
+          <div class="skill"><strong>Gitleaks</strong><span>Secret detection</span></div>
+          <div class="skill"><strong>Semgrep + Trivy</strong><span>Code and image scanning</span></div>
+          <div class="skill"><strong>Prometheus</strong><span>Health and error metrics</span></div>
+          <div class="skill"><strong>Blue-green deploy</strong><span>Safer release switching</span></div>
+        </div>
+      </section>
+    </main>
+    <footer><span>Omkar Singh · Student project portfolio</span><span>Live demo · build {{ version }}</span></footer>
+  </div>
+</body>
+</html>

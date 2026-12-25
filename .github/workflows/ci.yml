@@ -1,0 +1,79 @@
+name: CI security and image verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run source, test, image, and policy gates
+        env:
+          IMAGE_TAG: managed-app:${{ github.sha }}
+          REPORT_DIR: ${{ github.workspace }}/artifacts
+        run: bash scripts/verify.sh
+
+      - name: Preserve scan reports and SBOM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-security-evidence-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: warn
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: self-hosted
+    steps:
+      - name: Check out verified source
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install project dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Rebuild evidence on the deployment host
+        env:
+          IMAGE_TAG: release-manager-managed-app:${{ github.sha }}
+          REPORT_DIR: ${{ github.workspace }}/artifacts
+        run: bash scripts/verify.sh
+
+      - name: Deploy and monitor the release
+        env:
+          IMAGE_TAG: release-manager-managed-app:${{ github.sha }}
+        run: python3 scripts/deploy_release.py --image "$IMAGE_TAG" --commit "${{ github.sha }}"
+
+      - name: Preserve deployment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-evidence-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: warn

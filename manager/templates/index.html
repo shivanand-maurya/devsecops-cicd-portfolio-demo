@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release Manager</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #0b1020; color: #e8edf8; }
+    main { max-width: 1120px; margin: 0 auto; padding: 36px 22px; }
+    h1 { margin: 0; font-size: 2rem; }
+    .sub { color: #9ca9c5; margin: 8px 0 26px; }
+    .card { background: #121a2e; border: 1px solid #253250; border-radius: 12px; padding: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid #253250; text-align: left; font-size: .92rem; }
+    th { color: #9ca9c5; font-weight: 600; }
+    code { color: #a9c7ff; }
+    .badge { border-radius: 99px; padding: 4px 9px; background: #253250; }
+    .healthy { color: #9af0be; background: #123625; }
+    .failed, .rolled_back, .degraded { color: #ffb7b7; background: #431e2b; }
+    .monitoring, .deploying, .rolling_back { color: #ffdf9e; background: #473719; }
+    .empty { padding: 30px 10px; color: #9ca9c5; text-align: center; }
+    footer { color: #8491ad; margin-top: 18px; font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Release Manager</h1>
+  <p class="sub">Self-hosted release history, policy results, and rollback observations</p>
+  <section class="card">
+    <strong>Recent releases</strong>
+    <table>
+      <thead><tr><th>ID</th><th>Application</th><th>Commit</th><th>Image</th><th>Status</th><th>Runtime</th><th>Message</th></tr></thead>
+      <tbody>
+      {% for release in releases %}
+        <tr>
+          <td>{{ release.id }}</td>
+          <td>{{ release.app_name }}</td>
+          <td><code>{{ release.commit_sha[:12] }}</code></td>
+          <td><code>{{ release.image_tag }}</code></td>
+          <td><span class="badge {{ release.status }}">{{ release.status }}</span></td>
+          <td>
+            {% if release.error_rate is not none %}5xx {{ "%.1f"|format(release.error_rate * 100) }}%{% endif %}
+            {% if release.p95_latency_ms is not none %}<br>p95 {{ "%.0f"|format(release.p95_latency_ms) }} ms{% endif %}
+          </td>
+          <td>{{ release.rollback_reason or release.message }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="empty">No releases recorded yet. A pipeline run will appear here.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <footer>Local academic prototype. API and dashboard should remain on a trusted host.</footer>
+</main>
+<script>window.setTimeout(() => window.location.reload(), 10000);</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  managed-app:
+    build: .
+    image: release-manager-managed-app:local
+    environment:
+      APP_VERSION: local-container
+    ports:
+      - "5000:5000"
+    restart: unless-stopped

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+manager/instance/
+*.py[cod]
+.env
+artifacts/
+MID_SEM_REPORT_Omkar_Singh.docx
+docs/private-materials/
+deploy/release.env
+deploy/state.json
+deploy/active-upstream.inc

@@ -1,0 +1,60 @@
+name: release-platform
+
+services:
+  app-blue:
+    image: ${BLUE_IMAGE:-release-manager-managed-app:local}
+    environment:
+      APP_VERSION: ${BLUE_VERSION:-baseline}
+      APP_RELEASE_ID: ${BLUE_RELEASE_ID:-baseline}
+      APP_TEST_MODE: ${BLUE_TEST_MODE:-normal}
+    restart: unless-stopped
+
+  app-green:
+    image: ${GREEN_IMAGE:-release-manager-managed-app:local}
+    environment:
+      APP_VERSION: ${GREEN_VERSION:-green-idle}
+      APP_RELEASE_ID: ${GREEN_RELEASE_ID:-green-idle}
+      APP_TEST_MODE: ${GREEN_TEST_MODE:-normal}
+    restart: unless-stopped
+
+  release-manager:
+    build:
+      context: ..
+      dockerfile: Dockerfile.manager
+    image: release-manager-control-plane:local
+    environment:
+      RELEASE_DB_PATH: /data/releases.sqlite3
+    volumes:
+      - manager-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
+
+  proxy:
+    image: nginx:alpine
+    depends_on:
+      - app-blue
+      - app-green
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./active-upstream.inc:/etc/nginx/conf.d/active-upstream.inc:ro
+    ports:
+      - "127.0.0.1:${PROXY_PORT:-8081}:80"
+    restart: unless-stopped
+
+volumes:
+  manager-data:
+  prometheus-data:
